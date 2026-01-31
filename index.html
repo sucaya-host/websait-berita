@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE AUTHORITY | Artikel Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --alabaster: #F9FAFB;
+            --white: #FFFFFF;
+            --navy: #002147;
+            --maroon: #800000;
+            --ink: #1A1A1A;
+            --slate: #4B5563;
+            --border: #E5E7EB;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            /* Increased line-height for better readability in articles */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-top {
+            padding: 8px 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        .main-nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            transition: var(--transition);
+        }
+
+        header.scrolled .main-nav {
+            height: 60px;
+            padding: 10px 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--maroon);
+        }
+
+        /* --- LAYOUT --- */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 60px;
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- ARTICLE CONTENT --- */
+        .article-container {
+            background: var(--white);
+            padding: 0;
+        }
+
+        .article-header {
+            margin-bottom: 40px;
+        }
+
+        .article-meta-top {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            color: var(--maroon);
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .article-excerpt {
+            font-size: 1.3rem;
+            color: var(--slate);
+            line-height: 1.5;
+            margin-bottom: 32px;
+            border-left: 4px solid var(--maroon);
+            padding-left: 20px;
+        }
+
+        .article-author-date {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            margin-bottom: 40px;
+            color: var(--slate);
+        }
+
+        .featured-image-wrapper {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            background: #eee;
+        }
+
+        .featured-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-body {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .article-body p {
+            margin-bottom: 24px;
+        }
+
+        .article-body h2 {
+            font-size: 1.8rem;
+            margin-top: 48px;
+            margin-bottom: 24px;
+        }
+
+        .article-body blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--navy);
+            margin: 40px 0;
+            text-align: center;
+            padding: 0 40px;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .sidebar-section-title {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--navy);
+            display: inline-block;
+        }
+
+        .trending-list {
+            list-style: none;
+        }
+
+        .trending-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trend-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--border);
+            font-weight: 700;
+        }
+
+        .trend-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .newsletter-box {
+            background: var(--navy);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .newsletter-box h3 {
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .newsletter-box p {
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input[type="email"] {
+            padding: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        button.btn-primary {
+            padding: 16px 32px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        button.btn-primary:hover {
+            background: var(--maroon);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--ink);
+            color: var(--white);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .article-title {
+                font-size: 2.2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 80%;
+                max-width: 300px;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .featured-image-wrapper {
+                height: 300px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--navy);
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Animation */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        [data-reveal].active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="mainHeader">
+        <div class="header-top">
+            <div class="mono">Lorem Ipsum Dolor Date - City, ID</div>
+            <div class="header-tools">
+                <span class="mono">CURRENCY 00.000</span> &nbsp; | &nbsp;
+                <a href="#" style="text-decoration:none; color:inherit;">SUBSCRIBE</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="1--konsep-desain---clean-autho-flash-ui.html" class="logo">THE AUTHORITY.</a>
+            <ul class="nav-links">
+                <li><a href="1--konsep-desain---clean-autho-flash-ui.html" class="nav-filter">ALL</a></li>
+                <li><a href="1--konsep-desain---clean-autho-flash-ui.html" class="nav-filter">CATEGORY 1</a></li>
+                <li><a href="1--konsep-desain---clean-autho-flash-ui.html" class="nav-filter">CATEGORY 2</a></li>
+                <li><a href="1--konsep-desain---clean-autho-flash-ui.html" class="nav-filter">CATEGORY 3</a></li>
+                <li><a href="1--konsep-desain---clean-autho-flash-ui.html" class="nav-filter">CATEGORY 4</a></li>
+            </ul>
+            <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-layout">
+        <article class="article-container" data-reveal>
+            <!-- Article Header -->
+            <header class="article-header">
+                <div class="article-meta-top mono">
+                    <span>LOREM IPSUM</span>
+                    <span>•</span>
+                    <span>DOLOR SIT AMET</span>
+                </div>
+                <h1 class="article-title">Lorem Ipsum Dolor Sit Amet Consectetur Adipiscing Elit</h1>
+                <p class="article-excerpt">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua. Ut enim ad minim veniam.
+                </p>
+                <div class="article-author-date mono">
+                    <span>BY: LOREM IPSUM</span>
+                    <span>|</span>
+                    <span>22 MAY 2024</span>
+                    <span>|</span>
+                    <span>8 MIN READ</span>
+                </div>
+            </header>
+
+            <!-- Featured Image -->
+            <div class="featured-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070"
+                    alt="Featured Image">
+            </div>
+
+            <!-- Article Body / Lorem Ipsum -->
+            <div class="article-body">
+                <p><strong>CITY, The Authority</strong> – Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+                    nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
+                    in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+                    occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+                <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo
+                    pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu
+                    nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam
+                    tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus
+                    a quam. Maecenas fermentum consequat mi. Donec fermentum. Pellentesque malesuada nulla a mi. Duis
+                    sapien sem, aliquet nec, commodo eget, consequat quis, neque.</p>
+
+                <h2>Lorem Ipsum Dolor</h2>
+
+                <p>Aliquam faucibus, elit ut dictum aliquet, felis nisl adipiscing sapien, sed malesuada diam lacus eget
+                    erat. Cras mollis scelerisque nunc. Nullam arcu. Aliquam consequat. Curabitur augue lorem, dapibus
+                    quis, laoreet et, pretium ac, nisi. Aenean magna nisl, mollis quis, molestie eu, feugiat in, orci.
+                    In hac habitasse platea dictumst. Fusce convallis, mauris imperdiet gravida bibendum, nisl turpis
+                    suscipit mauris, sed placerat ipsum urna sed risus. In convallis tellus a mauris. Aspicio ante et.
+                </p>
+
+                <blockquote>
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore."
+                </blockquote>
+
+                <p>Pellentesque dapibus suscipit ligula. Donec posuere augue in quam. Etiam vel tortor sodales tellus
+                    ultricies commodo. Suspendisse potenti. Aenean in sem ac leo mollis blandit. Donec neque quam,
+                    dignissim in, mollis nec, sagittis eu, wisi. Phasellus lacus. Etiam laoreet quam sed arcu. Phasellus
+                    at dui in ligula mollis ultricies. Integer placerat tristique nisl. Praesent augue. Fusce commodo.
+                    Vestibulum convallis, lorem a tempus semper, dui dui euismod elit, vitae placerat urna tortor vitae
+                    lacus. Nullam libero pretium eget, chloris et.</p>
+
+                <h2>Consectetur Adipiscing Elit</h2>
+
+                <p>Fusce sagittis, libero non molestie mollis, magna orci ultrices dolor, at vulputate neque nulla
+                    lacinia eros. Sed id ligula quis est convallis tempor. Curabitur lacinia pulvinar nibh. Nam a
+                    sapien. Sed viverra, lorem sit amet elementum ultrices, sapien lacus gravida eros, vel libero libero
+                    sit amet elit. Nulla facilisi. Sed nonummy vulputate sapien. Suspendisse potenti.</p>
+            </div>
+        </article>
+
+        <aside class="sidebar">
+            <div class="trending">
+                <h2 class="sidebar-section-title mono">Popular</h2>
+                <ul class="trending-list">
+                    <li class="trending-item">
+                        <span class="trend-number">01</span>
+                        <a href="article-template.html" class="trend-title">Lorem ipsum dolor sit amet, consectetur
+                            adipiscing elit?</a>
+                    </li>
+                    <li class="trending-item">
+                        <span class="trend-number">02</span>
+                        <a href="article-template.html" class="trend-title">Sed do eiusmod tempor incididunt ut labore
+                            et dolore magna
+                            aliqua.</a>
+                    </li>
+                    <li class="trending-item">
+                        <span class="trend-number">03</span>
+                        <a href="article-template.html" class="trend-title">Ut enim ad minim veniam, quis nostrud
+                            exercitation ullamco.</a>
+                    </li>
+                    <li class="trending-item">
+                        <span class="trend-number">04</span>
+                        <a href="article-template.html" class="trend-title">Duis aute irure dolor in reprehenderit in
+                            voluptate velit.</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="newsletter-box">
+                <h3 class="mono">Newsletter Briefing</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <div class="input-group">
+                    <input type="email" placeholder="Your Email">
+                    <button class="btn-primary mono"
+                        style="width: 100%; border: none; cursor: pointer;">SUBSCRIBE</button>
+                </div>
+            </div>
+
+            <div class="ad-slot"
+                style="background: #f0f0f0; height: 250px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.7rem;"
+                class="mono">
+                ADVERTISEMENT
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2 class="logo" style="color: white; margin-bottom: 20px;">THE AUTHORITY.</h2>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.5);">Lorem ipsum dolor sit amet, consectetur
+                    adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="footer-col">
+                <h4 class="mono">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Category A</a></li>
+                    <li><a href="#">Category B</a></li>
+                    <li><a href="#">Category C</a></li>
+                    <li><a href="#">Category D</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="mono">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Editorial</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="mono">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Pedoman Siber</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom mono">
+            <div>&copy; 2024 THE AUTHORITY MEDIA GROUP.</div>
+            <div>BUILT WITH INTEGRITY.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
